@@ -23,7 +23,6 @@
 
     <?php wp_nav_menu( array( 'theme_location' => 'primary-menu',
         'menu_class' => 'w3-ul',
-        //'container_class' => 'w3-bar-block w3-theme',
         'link_before' => '<div class="w3-bar w3-button">',
         'link_after' => '</div>'
     ) ); ?>

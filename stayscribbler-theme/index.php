@@ -6,7 +6,7 @@
     <?php while (have_posts()): the_post(); ?>
     <!-- Blog entry -->
     <div class="w3-card-4 w3-margin w3-white">
-      <img src="<?php the_post_thumbnail_url(); ?>" alt="Nature" style="width:100%;">
+      <img src="<?php the_post_thumbnail_url(); ?>" alt="Post thumbnail" loading="lazy" style="width:100%;">
       <div class="w3-container">
         <h3><b><?php the_title(); ?></b></h3>
         <h5><span class="w3-opacity"><?php the_date(); ?></span></h5>

@@ -5,7 +5,7 @@
   <div class="w3-col l8 s12">
     
     <div class="w3-card-4 w3-margin w3-white">
-      <img src="<?php echo get_template_directory_uri(); ?>/res/404.jpg" alt="Not Found" loading="lazy" style="width:100%;">
+      <img src="<?php echo get_template_directory_uri(); ?>/resources/404.jpg" alt="Not Found" loading="lazy" style="width:100%;">
       <div class="w3-container">
         <h3><b>Something went wrong</b></h3>
         <h5 class="w3-text-theme">Perhaps, the page you are looking for could not be found</h5>
@@ -16,8 +16,8 @@
           If you think this is a technical error, please write to us through contact us page. 
           You can also try a generic search below.
           <div class="w3-section w3-center">
-            <a href="about"><div class="w3-btn w3-padding-large w3-white w3-border"><b>Getting Started</b></div></a>
-            <a href="contact"><div class="w3-btn w3-padding-large w3-white w3-border"><b>Contact Us</b></div></a>
+            <a href="getting-started"><div class="w3-btn w3-padding-large w3-white w3-border"><b>Getting Started</b></div></a>
+            <a href="contact-us"><div class="w3-btn w3-padding-large w3-white w3-border"><b>Contact Us</b></div></a>
           </div>
         </div>
         <div class="w3-row w3-padding-64"> 
@@ -43,4 +43,3 @@
 </div>
 
 <?php get_footer(); ?>
-

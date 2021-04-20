@@ -25,8 +25,6 @@ $comments_args = array(
         'author' => '<label class="w3-text-theme">Author <span class="w3-text-red">*</span></label><input id="author" name="author" class="w3-input w3-border w3-margin-bottom" aria-required="true" placeholder="' . $comment_author .'" required></input>',
         //Email Field
         'email' => '<label class="w3-text-theme">E-Mail <span class="w3-text-red">*</span></label><input id="email" name="email" class="w3-input w3-border w3-margin-bottom" placeholder="' . $comment_email .'" required></input>',
-        //URL Field
-        //'url' => '<p class="comment-form-url"><br /><input id="url" name="url" placeholder="' . $comment_url .'"></input></p>',
         //Cookies
         'cookies' => '<div class="w3-text-khaki w3-justify w3-margin-bottom"><input class="w3-check" type="checkbox">' . $comment_cookies . '</div>',
     ),

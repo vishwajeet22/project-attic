@@ -6,7 +6,7 @@ function custom_theme_assets() {
  
 add_action( 'wp_enqueue_scripts', 'custom_theme_assets' );
 
-function minimalistblogger_widgets_init() {
+function stayscribbler_widgets_init() {
 	register_sidebar( array(
 		'name'          => esc_html__( 'Sidebar', 'stayscribbler' ),
 		'id'            => 'sidebar-1',
@@ -28,7 +28,7 @@ function register_my_menus() {
 
 add_action( 'init', 'register_my_menus' );
 
-add_action( 'widgets_init', 'minimalistblogger_widgets_init' );
+add_action( 'widgets_init', 'stayscribbler_widgets_init' );
 
 add_theme_support( 'post-thumbnails' );
 
@@ -45,7 +45,7 @@ function mytheme_comment($comment, $args, $depth) {
 
 		<div class="w3-col w3-panel s3 m3 l3" id="comment-avatar-<?php comment_ID() ?>">
 			<div class="comment-author vcard">
-				<img src="<?php echo get_template_directory_uri(); ?>/res/gravtar.jpg" alt="default_gravtar" loading="lazy" class="w3-right w3-circle w3-margin-right" style="width:50px">
+				<img src="<?php echo get_template_directory_uri(); ?>/resources/gravtar.jpg" alt="default_gravtar" loading="lazy" class="w3-right w3-circle w3-margin-right" style="width:50px">
 			</div>
 		</div>
 
