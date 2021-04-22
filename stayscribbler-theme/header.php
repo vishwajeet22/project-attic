@@ -39,6 +39,7 @@
 </div>  
 
 <div id="paddingToAvoidHeaderOverlap" class="w3-container w3-hide-large w3-hide-medium w3-padding-32"></div>
+<div id="banerAd" class="w3-hide-large w3-hide-medium"><?php echo display_ad(); ?></div>
 
 <div class="w3-hide-small">
   <div class="w3-container w3-center w3-padding-32">
