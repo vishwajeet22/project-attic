@@ -1,5 +1,7 @@
 <?php get_header(); ?>
 
+<?php $post_counter = 1; ?>
+
 <div class="w3-row">
 <!-- Blog entries -->
   <div class="w3-col l8 s12">
@@ -24,6 +26,8 @@
         </div>
       </div>
     </div>
+
+    <?php if($post_counter % 4 == 0) {echo in_feed_ad();} $post_counter++; ?>
 
     <?php endwhile;  ?>
 

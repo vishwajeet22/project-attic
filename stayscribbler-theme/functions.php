@@ -100,4 +100,47 @@ function wpb_move_comment_field_to_bottom( $fields ) {
 
 add_filter( 'comment_form_fields', 'wpb_move_comment_field_to_bottom');
 
+function in_post_ad () {
+	return '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6711992340157945"
+	crossorigin="anonymous"></script>
+	<ins class="adsbygoogle"
+		style="display:block; text-align:center;"
+		data-ad-layout="in-article"
+		data-ad-format="fluid"
+		data-ad-client="ca-pub-6711992340157945"
+		data-ad-slot="1088211961"></ins>
+	<script>
+		(adsbygoogle = window.adsbygoogle || []).push({});
+	</script>';
+}
+
+function display_ad () {
+	return '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6711992340157945"
+	crossorigin="anonymous"></script>
+	<!-- Classic Display Ad -->
+	<ins class="adsbygoogle"
+		style="display:block"
+		data-ad-client="ca-pub-6711992340157945"
+		data-ad-slot="3499478269"
+		data-ad-format="auto"
+		data-full-width-responsive="true"></ins>
+	<script>
+		(adsbygoogle = window.adsbygoogle || []).push({});
+	</script>';
+}
+
+function in_feed_ad () {
+	return '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6711992340157945"
+	crossorigin="anonymous"></script>
+	<ins class="adsbygoogle"
+		style="display:block"
+		data-ad-format="fluid"
+		data-ad-layout-key="-5b+co+2u-et+d6"
+		data-ad-client="ca-pub-6711992340157945"
+		data-ad-slot="2816210698"></ins>
+	<script>
+		(adsbygoogle = window.adsbygoogle || []).push({});
+	</script>';
+}
+
 ?>
