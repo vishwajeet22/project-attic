@@ -143,4 +143,7 @@ function in_feed_ad () {
 	</script>';
 }
 
+add_shortcode('post_ad', 'in_post_ad');
+add_shortcode('display_ad', 'display_ad');
+
 ?>
