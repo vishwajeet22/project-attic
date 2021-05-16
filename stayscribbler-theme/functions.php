@@ -1,6 +1,9 @@
 <?php
  
 function custom_theme_assets() {
+	wp_enqueue_style( 'w3', get_template_directory_uri() . '/resources/css/w3.css' );
+	wp_enqueue_style( 'w3-theme-blue', get_template_directory_uri() . '/resources/css/w3.css' );
+	wp_enqueue_style( 'font-awesome-4', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css' );
 	wp_enqueue_style( 'style', get_stylesheet_uri() );
 }
  
