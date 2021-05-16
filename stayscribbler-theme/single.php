@@ -36,9 +36,9 @@
         <a href="#" class="w3-bar-item w3-button"><i class="fa fa-pinterest"></i></a> */?>
       </div>
     </div>
-    <div class="w3-container w3-justify w3-col l9 m12 s12 w3-large"><?php the_content(); ?></div>
+    <div class="w3-container w3-justify w3-col l8 m12 s12 w3-large"><?php the_content(); ?></div>
 
-    <div class="w3-container w3-col l2 m12 s12">
+    <div class="w3-container w3-col l3 m12 s12">
       <?php get_template_part('partials/post-announcement') ?>
     </div>
     <!-- End of row -->
