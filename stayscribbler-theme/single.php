@@ -12,7 +12,7 @@
     </div>
 
     <div class="w3-row">
-    <div class="w3-container w3-col l1 m12 s12 w3-hide-small w3-hide-medium">
+    <div class="w3-container w3-col l1 m12 s12 w3-hide-small w3-hide-medium" style="position: -webkit-sticky; position: sticky; top: 0;">
       <div class="w3-bar-block w3-xlarge w3-center w3-text-theme w3-margin w3-margin-top">
         <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo get_permalink(); ?>" class="w3-bar-item w3-button"><i class="fa fa-facebook"></i></a>
         <a target="_blank" href="https://twitter.com/intent/tweet?url=<?php echo get_permalink(); ?>&text=<?php the_title(); ?>" class="w3-bar-item w3-button"><i class="fa fa-twitter"></i></a>
