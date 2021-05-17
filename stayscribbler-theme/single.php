@@ -38,7 +38,14 @@
     </div>
     <div class="w3-container w3-justify w3-col l8 m12 s12 w3-large"><?php the_content(); ?></div>
 
-    <div class="w3-container w3-col l3 m12 s12">
+    <div class="w3-container w3-col l3 m12 s12" style="position: -webkit-sticky; position: sticky; top: 0;">
+      <div class="w3-card w3-margin w3-margin-top">
+        <div class="w3-container w3-padding w3-theme-l3">
+          <div class="w3-padding w3-xxlarge w3-center">
+            <a href="javascript:void(0);" onclick="return click_heart();"><i id="like_icon" class="fa fa-heart-o w3-text-red"></i></a> 10<span class="w3-xlarge"> Likes</span>
+          </div>
+        </div>
+      </div><hr>
       <?php get_template_part('partials/post-announcement') ?>
     </div>
     <!-- End of row -->
