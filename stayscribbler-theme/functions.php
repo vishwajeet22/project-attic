@@ -7,7 +7,14 @@ function custom_theme_assets() {
 	wp_enqueue_style( 'w3-theme-blue', 'https://www.w3schools.com/lib/w3-theme-blue.css' );
 	wp_enqueue_style( 'font-awesome-4', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css' );
 	wp_enqueue_style( 'style', get_stylesheet_uri() );
-	wp_enqueue_script( 'post-like', get_template_directory_uri() . '/resources/js/post-like.js');
+	wp_enqueue_script( 'post-like', get_template_directory_uri() . '/resources/js/post-like.js', array('jquery'), '1.0.0', true);
+	wp_localize_script( 'post-like', 'themeAjax', array(
+		// URL to wp-admin/admin-ajax.php to process the request
+		'ajaxurl' => admin_url( 'admin-ajax.php' ),
+		// generate a nonce with a unique ID
+		// so that you can check it later when an AJAX request is sent
+		'security' => wp_create_nonce( 'post-like-referer-string' )
+	));
 }
  
 add_action( 'wp_enqueue_scripts', 'custom_theme_assets' );
@@ -151,5 +158,78 @@ function in_feed_ad () {
 
 add_shortcode('post_ad', 'in_post_ad');
 add_shortcode('display_ad', 'display_ad');
+
+///////////////////////////////////////////////////
+function create_post_like_table() {
+
+	global $wpdb;
+	$table_name = $wpdb->prefix. "post_like_table";
+	global $charset_collate;
+	$charset_collate = $wpdb->get_charset_collate();
+	global $db_version;
+	
+	// Create table if it doesn't exist
+	if( $wpdb->get_var("SHOW TABLES LIKE '" . $table_name . "'") != $table_name) { 
+		$create_sql = "CREATE TABLE " . $table_name . " (
+			id INT(11) NOT NULL auto_increment,
+			postid INT(11) NOT NULL ,
+			
+			clientip VARCHAR(40) NOT NULL ,
+			
+			PRIMARY KEY (id))$charset_collate;";
+
+		require_once(ABSPATH . "wp-admin/includes/upgrade.php");
+		dbDelta( $create_sql );
+	}
+	
+	// Register the new table with the wpdb object
+	if (!isset($wpdb->post_like_table)) {
+		$wpdb->post_like_table = $table_name;
+		//add the shortcut so you can use $wpdb->stats
+		$wpdb->tables[] = str_replace($wpdb->prefix, '', $table_name);
+	}
+	
+}
+
+add_action( 'init', 'create_post_like_table');
+	
+
+	// The function that handles the AJAX request
+	
+function get_client_ip() {
+	$ip=$_SERVER['REMOTE_ADDR']; 
+	return $ip;
+}
+	
+function like_action_callback() {
+	check_ajax_referer( 'post-like-referer-string', 'security' );
+	$postid = intval( $_POST['postid'] );
+	$clientip=get_client_ip();
+	$like=0;
+	$dislike=0;
+	$like_count=0;
+	//check if post id and ip present
+	global $wpdb;
+	$row = $wpdb->get_results( "SELECT id FROM $wpdb->post_like_table WHERE postid = '$postid' AND clientip = '$clientip'");
+	if(empty($row)){
+		//insert row
+		$wpdb->insert( $wpdb->post_like_table, array( 'postid' => $postid, 'clientip' => $clientip ), array( '%d', '%s' ) );
+		$like=1;
+	}
+	if(!empty($row)) {
+		//delete row
+		$wpdb->delete( $wpdb->post_like_table, array( 'postid' => $postid, 'clientip'=> $clientip ), array( '%d','%s' ) );
+		$dislike=1;
+	}
+	
+	//calculate like count from db.
+	$totalrow = $wpdb->get_results( "SELECT id FROM $wpdb->post_like_table WHERE postid = '$postid'");
+	$total_like=$wpdb->num_rows;
+	$data=array( 'postid'=>$postid,'likecount'=>$total_like,'clientip'=>$clientip,'like'=>$like,'dislike'=>$dislike);
+	echo json_encode($data);
+	die(); // this is required to return a proper result
+}
+add_action( 'wp_ajax_my_action', 'like_action_callback' );
+add_action( 'wp_ajax_nopriv_my_action', 'like_action_callback' )
 
 ?>

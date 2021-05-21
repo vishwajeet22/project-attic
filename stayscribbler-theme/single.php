@@ -38,11 +38,23 @@
     </div>
     <div class="w3-container w3-justify w3-col l8 m12 s12 w3-large"><?php the_content(); ?></div>
 
+    <?php 
+      global $wpdb;
+      $likedByCurrentUser=0;
+      $postID=get_the_id();
+      $clientIP=get_client_ip();
+      $userLiked = $wpdb->get_results( "SELECT id FROM $wpdb->post_like_table WHERE postid = '$postID' AND clientip = '$clientIP'");
+      if(!empty($userLiked)){
+        $likedByCurrentUser=1;
+      }
+      $totalLikesFromDB = $wpdb->get_results( "SELECT id FROM $wpdb->post_like_table WHERE postid = '$postID'");
+      $total_likes = $wpdb->num_rows;
+    ?>
     <div class="w3-container w3-col l3 m12 s12" style="position: -webkit-sticky; position: sticky; top: 0;">
       <div class="w3-card w3-margin w3-margin-top">
         <div class="w3-container w3-padding w3-theme-l3">
           <div class="w3-padding w3-xxlarge w3-center">
-            <a href="javascript:void(0);" onclick="return click_heart();"><i id="like_icon" class="fa fa-heart-o w3-text-red"></i></a> 10<span class="w3-xlarge"> Likes</span>
+            <a href="javascript:void(0);" onclick="return click_heart();"><i id="like_icon" data-post-id="<?php echo $postID; ?>" class="fa <?php echo ($likedByCurrentUser == 1 ? 'fa-heart' : 'fa-heart-o'); ?> w3-text-red"></i></a> <span id="likes_counter"><?php echo $total_likes; ?></span><span class="w3-xlarge"> Likes</span>
           </div>
         </div>
       </div><hr>
