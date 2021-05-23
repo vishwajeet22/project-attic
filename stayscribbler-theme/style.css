@@ -20,3 +20,21 @@ ul.pmenu {
 ul.pmenu li {
     display: inline;
 }
+
+.glow {
+    font-family: cursive;
+    font-size: 80px;
+    color: #fff;
+    text-align: center;
+    animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+      text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #0b78d1, 0 0 40px #0b78d1, 0 0 50px #0b78d1, 0 0 60px #0b78d1, 0 0 70px #0b78d1;
+    }
+    
+    to {
+      text-shadow: 0 0 20px #fff, 0 0 30px #0c87eb, 0 0 40px #0c87eb, 0 0 50px #0c87eb, 0 0 60px #0c87eb, 0 0 70px #0c87eb, 0 0 80px #0c87eb;
+    }
+}
