@@ -119,7 +119,9 @@ function in_post_ad () {
 		data-ad-client="ca-pub-6711992340157945"
 		data-ad-slot="1088211961"></ins>
 	<script>
-		(adsbygoogle = window.adsbygoogle || []).push({});
+		window.onload = function() {
+			(adsbygoogle = window.adsbygoogle || []).push({});
+		};
 	</script>';
 }
 
@@ -134,7 +136,9 @@ function display_ad () {
 		data-ad-format="auto"
 		data-full-width-responsive="true"></ins>
 	<script>
-		(adsbygoogle = window.adsbygoogle || []).push({});
+		window.onload = function() {
+			(adsbygoogle = window.adsbygoogle || []).push({});
+		};
 	</script>';
 }
 
@@ -148,7 +152,9 @@ function in_feed_ad () {
 		data-ad-client="ca-pub-6711992340157945"
 		data-ad-slot="2816210698"></ins>
 	<script>
-		(adsbygoogle = window.adsbygoogle || []).push({});
+		window.onload = function() {
+			(adsbygoogle = window.adsbygoogle || []).push({});
+		};
 	</script>';
 }
 
