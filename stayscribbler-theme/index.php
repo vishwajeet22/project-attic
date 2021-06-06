@@ -8,7 +8,11 @@
     <?php while (have_posts()): the_post(); ?>
     <!-- Blog entry -->
     <div class="w3-card-4 w3-margin w3-white">
-      <img src="<?php the_post_thumbnail_url(); ?>" alt="Post thumbnail" loading="lazy" style="width:100%;">
+      <?php 
+        $image_id = get_post_thumbnail_id();
+        $image_alt = get_post_meta($image_id, '_wp_attachment_image_alt', TRUE); 
+      ?>
+      <img src="<?php the_post_thumbnail_url(); ?>" alt="<?php echo $image_alt; ?>" loading="lazy" style="width:100%;">
       <div class="w3-container">
         <h3><b><?php the_title(); ?></b></h3>
         <h5><span class="w3-opacity"><?php the_date(); ?></span></h5>
