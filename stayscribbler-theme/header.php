@@ -28,7 +28,7 @@
   </div>
 </nav>
 
-<div id="content" class="w3-content" style="max-width: 1400px;">
+<div id="content" class="w3-content" style="max-width: 1500px;">
 
 <!-- Top menu on small screens -->
 <header>
